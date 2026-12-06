@@ -1,0 +1,18 @@
+{
+  "info": { "name": "Book API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "id", "value": "PASTE_BOOK_ID_HERE" }
+  ],
+  "item": [
+    { "name": "Create Book", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Clean Code\",\n  \"author\": \"Robert Martin\",\n  \"price\": 499,\n  \"genre\": \"Tech\"\n}" }, "url": "{{baseUrl}}/api/books" } },
+    { "name": "Get All Books", "request": { "method": "GET", "url": "{{baseUrl}}/api/books" } },
+    { "name": "Get One Book", "request": { "method": "GET", "url": "{{baseUrl}}/api/books/{{id}}" } },
+    { "name": "Update Book", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"price\": 399\n}" }, "url": "{{baseUrl}}/api/books/{{id}}" } },
+    { "name": "Delete Book", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/books/{{id}}" } },
+    { "name": "ERR - Missing title (400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"author\": \"X\",\n  \"price\": 100\n}" }, "url": "{{baseUrl}}/api/books" } },
+    { "name": "ERR - Negative price (400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Test\",\n  \"author\": \"X\",\n  \"price\": -5\n}" }, "url": "{{baseUrl}}/api/books" } },
+    { "name": "ERR - Invalid ID (400)", "request": { "method": "GET", "url": "{{baseUrl}}/api/books/123" } },
+    { "name": "ERR - Not found (404)", "request": { "method": "GET", "url": "{{baseUrl}}/api/books/64b7f0c2a1b2c3d4e5f60718" } }
+  ]
+}
