@@ -1,3 +1,8 @@
+const dns = require("node:dns");
+
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
+
 
 require("dotenv").config();
 
@@ -16,10 +21,11 @@ app.use(express.json());
 let isConnected = false;
 
 async function connectDB() {
-  if (isConnected) return;
+  if (mongoose.connection.readyState === 1) {
+    return;
+  }
 
   await mongoose.connect(process.env.MONGO_URI);
-  isConnected = true;
 
   console.log("MongoDB connected");
 }
